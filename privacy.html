@@ -37,7 +37,7 @@ th{background:#0E0B1A;color:#D8CCBA;font-weight:600;white-space:nowrap}
 <nav class="top"><a href="/">Sipmetry</a></nav>
 <main class="doc">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: October 10, 2026</p>
+<p class="meta">Last updated: January 1, 2027</p>
 <p>Sipmetry ("we", "our", or "the app") is a cocktail recommendation and bar management app. This Privacy Policy explains what data we collect, how we use it, and your rights regarding that data.</p>
 <h2>1. Data We Collect</h2>
 <h3>Account Information</h3>
@@ -57,7 +57,7 @@ th{background:#0E0B1A;color:#D8CCBA;font-weight:600;white-space:nowrap}
 <p>Sipmetry includes two kinds of feedback. First, when you rate recipes (such as likes and dislikes), we store these ratings to improve our recommendation engine. Second, you can send us free-text feedback or bug reports through the in-app feedback form; when you do, the message content, the category you select, and your app version are sent to us, linked to your account, and used to understand issues and improve the app. Please avoid including sensitive personal information in free-text feedback. If you delete your account, your recipe ratings and any feedback you submitted are deleted.</p>
 <h3>Technical and Log Data</h3>
 <p>When you use Sipmetry, our servers automatically receive and record certain technical information, including your IP address, request timestamps, and general device information (such as operating system and app version). This data is collected through standard server logs hosted on our infrastructure provider (Render) and is used solely for debugging, security monitoring, and service reliability. We do not use log data for advertising or behavioral profiling, and it is not linked to any third-party data for tracking purposes. Server logs are retained for approximately 30 days before being automatically purged by our hosting provider.</p>
-<p>We also collect crash and error diagnostics through Sentry to identify and fix bugs. These diagnostics include the app version, operating system, and technical error details (such as a crash stack trace). They are not attached to your IP address or other personal identifiers, and Sentry does not record your screen or in-app activity. This data is used solely to improve app stability.</p>
+<p>We also collect crash and error diagnostics through Sentry to identify and fix bugs. When the app crashes, a screen fails to load, or a scan, a save, or a recommendation fails, the app sends a report. A report includes the app version, device model, operating system, language setting, technical error details (such as which step failed, an error code, or a crash stack trace), a short log of recent technical events (such as the types of pages and requests opened, and when), and a random ID for the app installation. In some crash reports, this log can include the names of recipes or ingredients you recently viewed or searched for. Reports are not linked to your account and do not include your email address, photos, or IP address, and Sentry does not record your screen. This data is used solely to improve app stability.</p>
 <h3>Product Analytics</h3>
 <p>We use PostHog, a product analytics service, to understand how Sipmetry's features are used so we can improve the app. The app sends PostHog usage events, such as when the app is installed, updated, opened, or closed; when you add a bottle to your bar (the type of ingredient, such as London Dry Gin); when you apply Bartender filters (base spirit, style, and ingredients you choose to avoid); when you view or open recommended cocktails; when you view Smart Restock; and when you choose an ingredient in "What if I add…". Each event includes basic app information (app name, version, and build; device type; and screen size) and a session identifier.</p>
 <p>Before you sign in or continue as a guest, these events use a random identifier that PostHog generates on your device; after that, they are linked to your account's random user ID. We do not send your email address, name, password, photos, or the text you type into search to PostHog. PostHog is configured not to store your IP address and not to derive your location from it. We do not use this data for advertising, and we do not sell it or share it with data brokers.</p>
@@ -118,7 +118,7 @@ th{background:#0E0B1A;color:#D8CCBA;font-weight:600;white-space:nowrap}
 <tr>
 <td><strong>Sentry</strong></td>
 <td>Crash and error diagnostics</td>
-<td>Anonymized crash reports and error events (app version, OS, error stack). IP address is not attached (PII collection disabled). No session recording.</td>
+<td>Crash and error reports (app version, device model, OS, error details, recent technical events, and a random installation ID). Not linked to your account. IP address is not stored. No session recording.</td>
 </tr>
 <tr>
 <td><strong>PostHog</strong></td>
@@ -147,7 +147,7 @@ th{background:#0E0B1A;color:#D8CCBA;font-weight:600;white-space:nowrap}
 <li>Your authentication record is deleted from our identity provider (Supabase Auth). In the rare event this step does not complete on the first attempt, it is queued and retried automatically until your authentication record is fully removed.</li>
 <li>If you have created shareable recipe links, those links are not tied to your profile after deletion and expire automatically after their fixed lifetime.</li>
 <li>Server logs that may contain your IP address are retained for approximately 30 days before automatic purging. These logs are not linked to your deleted account and cannot be used to re-identify you.</li>
-<li>Crash and error diagnostics collected via Sentry are not attached to your identity (PII collection is disabled) and are automatically purged on Sentry's default retention schedule (approximately 90 days).</li>
+<li>Crash and error diagnostics collected via Sentry are not linked to your account and are automatically purged on Sentry's default retention schedule (approximately 90 days).</li>
 <li>Product analytics events collected via PostHog are linked to your account's random user ID, not to your email address or name. They are not removed automatically when you delete your account; if you would like them deleted, contact us and we will delete them.</li>
 </ul>
 <p>Account deletion is irreversible and cannot be undone.</p>
@@ -261,6 +261,13 @@ th{background:#0E0B1A;color:#D8CCBA;font-weight:600;white-space:nowrap}
 <tr>
 <td>Diagnostics</td>
 <td>Crash Data (via Sentry)</td>
+<td>App Functionality</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>Other Diagnostic Data (error reports via Sentry)</td>
 <td>App Functionality</td>
 <td>No</td>
 <td>No</td>
